@@ -1,4 +1,135 @@
 ## pattern to  implement pagination
+## any good book to learn advanced pagination patterns
+Yes. For your Spring Boot 3.5.9 + Oracle + NamedParameterJdbcTemplate + Angular 21 enterprise application, I recommend three books to understand advanced pagination, database performance, and concurrent data changes.
+
+Top 3 Books
+1. SQL Performance Explained by Markus Winand ⭐ Best for your current requirement
+
+My first recommendation.
+
+This book explains how SQL indexing, sorting, and pagination work at the database level. Its free online edition is Use The Index, Luke!.
+
+Topics include:
+
+Offset vs. keyset (seek) pagination
+Composite indexes
+Efficient ORDER BY
+Fetching the next page
+SQL execution plans
+Oracle-specific query optimization
+
+Read these sections first:
+
+Partial Results
+Fetching the Next Page
+Indexed ORDER BY
+Multi-Column Indexes
+Oracle Execution Plans
+
+Free resources:
+
+Use The Index, Luke!
+Keyset Pagination Explained
+
+This is particularly relevant to your RAS_RRR_WIP queries.
+
+2. High-Performance Java Persistence by Vlad Mihalcea
+
+Best for advanced Java database access and query optimization.
+
+Topics include:
+
+JDBC and database performance
+JPA/Hibernate pagination
+SQL query optimization
+Database fetching strategies
+Efficient handling of large result sets
+
+Although many examples use Hibernate, the underlying SQL performance principles also apply to your NamedParameterJdbcTemplate implementation.
+
+Recommended supplementary articles:
+
+SQL Seek Method / Keyset Pagination
+Keyset Pagination with Spring
+
+These explain the actual SQL techniques and their integration into Spring applications.
+
+3. Designing Data-Intensive Applications, Second Edition
+
+Authors: Martin Kleppmann and Chris Riccomini
+
+Best for enterprise architecture and concurrent data consistency.
+
+The second edition was published in 2026.
+
+Topics include:
+
+Database consistency
+Transaction isolation
+Snapshot isolation
+Concurrent modifications
+Database indexes and storage engines
+Scalability and distributed systems
+
+This isn't specifically a pagination book. Its value is explaining why pagination behaves differently when records are being inserted, updated, or deleted concurrently.
+
+Which Book Covers Your Requirements?
+Topic	Best resource
+Offset pagination	SQL Performance Explained
+Keyset pagination	SQL Performance Explained
+Composite cursors	SQL Performance Explained
+Oracle SQL optimization	SQL Performance Explained
+Spring Boot pagination	Vlad Mihalcea
+JDBC performance	High-Performance Java Persistence
+Concurrent inserts/deletes	Designing Data-Intensive Applications
+Snapshot consistency	Designing Data-Intensive Applications
+Slice<T> and Window<T>	Spring Data documentation
+Enterprise API design	Combine all three
+
+For Spring-specific scrolling APIs, also use the official Spring Data scrolling documentation.
+
+Recommended Learning Order for You
+
+Given your current batch-detail implementation, I'd follow this sequence:
+
+Week 1: SQL fundamentals
+
+B-tree indexes
+Offset vs. keyset pagination
+Composite sorting
+Oracle execution plans
+
+Week 2: Advanced pagination
+
+Manual keyset pagination
+SliceImpl<T>
+Multiple sorting columns
+Cursor encoding
+Forward and backward navigation
+
+Week 3: Enterprise concurrency
+
+Concurrent inserts and deletes
+Mutable sorting columns
+Snapshot isolation
+Optimistic locking
+Pagination consistency tests
+
+Week 4: Production implementation
+
+NamedParameterJdbcTemplate
+Dynamic filters
+Cursor-based REST API
+Angular infinite scrolling
+Performance testing with 15,000+ records
+My final recommendation
+
+Start with SQL Performance Explained by Markus Winand.
+
+For your particular use case, understanding how Oracle executes keyset queries is more valuable initially than learning additional Spring Data pagination interfaces.
+
+Once you understand keyset SQL thoroughly, implementing it with NamedParameterJdbcTemplate and SliceImpl<T> becomes straightforward.
+
 In Spring Boot 3.5.9, there are three common patterns for implementing pagination in REST APIs.
 
 Offset-based pagination using Pageable
